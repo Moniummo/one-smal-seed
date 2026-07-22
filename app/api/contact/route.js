@@ -23,6 +23,28 @@ function safeError(status, code) {
   return json({ success: false, error: code }, status);
 }
 
+function sanitizeProviderMessage(value) {
+  return String(value || "provider error")
+    .replace(/re_[A-Za-z0-9_-]+/g, "[redacted-key]")
+    .replace(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi, "[redacted-email]")
+    .slice(0, 300);
+}
+
+function safeFieldName(error) {
+  const field = error?.field || error?.parameter || error?.param || error?.errors?.[0]?.field;
+  return typeof field === "string" && /^[A-Za-z0-9_.[\]-]+$/.test(field) ? field : null;
+}
+
+function logProviderRejection(error, data) {
+  console.error("[contact] Resend rejected request:", {
+    type: error?.name || "provider_error",
+    status: error?.statusCode ?? error?.status ?? null,
+    message: sanitizeProviderMessage(error?.message),
+    field: safeFieldName(error),
+    emailIdReturned: Boolean(data?.id),
+  });
+}
+
 export function escapeHtml(value) {
   return String(value)
     .replaceAll("&", "&amp;")
@@ -111,7 +133,7 @@ export async function sendContactEmail(email) {
     });
 
     if (error) {
-      console.error("[contact] Resend rejected request:", error.name || error.statusCode || "provider_error");
+      logProviderRejection(error, data);
       return { ok: false, status: 502, code: "contact_rejected" };
     }
     if (!data?.id) {
