@@ -1,21 +1,27 @@
-import Link from "next/link";
-import SiteLogo from "./SiteLogo.js";
-import styles from "./site.module.css";
-
-const groups = [
-  ["Explore", [["Home", "/"], ["SOW Method", "/sow-method"], ["SOW POW Quiz", "/sow-pow-quiz"], ["Resources", "/resources"], ["About", "/about"]]],
-  ["Work With Us", [["Services", "/licensed-services"], ["Contact", "/contact"]]],
-  ["Legal", [["Disclosures", "/disclosures"]]],
-];
-
 export default function SiteFooter() {
   return (
-    <footer className={styles.footer}>
-      <div className={styles.footerInner}>
-        <div className={styles.footerBrand}><SiteLogo surface="dark" className={styles.footerLogo} /><p>Educational guidance for clearer financial questions, thoughtful protection and decisions that consider the next generation.</p></div>
-        {groups.map(([title, links]) => <div key={title} className={styles.footerGroup}><h2>{title}</h2>{links.map(([label, href]) => <Link key={href} href={href}>{label}</Link>)}</div>)}
+    <footer className="bloom-footer">
+      <div className="foot">
+        <div>
+          <strong>1 Small Seed</strong>
+          <p>Plant it. Grow it. Leave a legacy.</p>
+          <p>
+            Education only. Nothing here is individualized financial,
+            investment, tax, insurance or legal advice.
+          </p>
+        </div>
+        <div>
+          <a href="/disclosures">Disclosures</a> ·{" "}
+          <a href="/#newsletter">The Weekly Seed</a> ·{" "}
+          <a href="/community">Community</a> · <a href="/contact">Contact</a>
+          <p>
+            <a href="/sow-method">SOW Method</a> ·{" "}
+            <a href="/sow-pow-quiz">SOW POW Quiz</a> ·{" "}
+            <a href="/resources">Video library</a> ·{" "}
+            <a href="/about">About us</a>
+          </p>
+        </div>
       </div>
-      <div className={styles.footerBottom}>Educational content only. Licensed services are available only where properly licensed.</div>
     </footer>
   );
 }

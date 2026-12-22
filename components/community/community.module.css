@@ -1,0 +1,88 @@
+.wrap, .wrap * { box-sizing: border-box; }
+
+.wrap {
+  width: min(1108px, calc(100% - 2.5rem));
+  margin-inline: auto;
+}
+
+.hero {
+  padding-block: 3rem 0;
+  color: var(--dark);
+}
+
+.hero h1 {
+  margin: .3rem 0;
+  font: 500 clamp(2.5rem, 6vw, 4rem)/1.08 Georgia, serif;
+  letter-spacing: -.04em;
+}
+
+.hero p { max-width: 37rem; }
+.kicker { color: var(--green); letter-spacing: .18em; text-transform: uppercase; font-size: .75rem; font-weight: 800; }
+
+.workspace {
+  --ink: var(--dark);
+  --muted: #526459;
+  --line: #d9e1d8;
+  --paper: white;
+  color: var(--ink);
+  padding-block: 2rem 5rem;
+}
+
+.layout { display: grid; grid-template-columns: minmax(13rem, 1fr) minmax(0, 3fr); gap: 1.5rem; align-items: start; }
+.sidebar, .main, .feed { display: grid; gap: 1rem; min-width: 0; }
+.sidebar nav { display: grid; gap: .4rem; }
+.sidebar nav a { padding: .65rem .9rem; border-radius: .75rem; background: var(--green); color: white; font-weight: 750; text-decoration: none; }
+.sidebar nav button { text-align: left; background: #edf0e8; color: var(--ink); }
+.sidebar nav button[aria-current] { background: var(--green); color: white; }
+
+.account, .card {
+  border: 1px solid var(--line);
+  border-radius: 1.2rem;
+  background: var(--paper);
+  padding: clamp(1rem, 3vw, 1.65rem);
+  box-shadow: 0 10px 25px #183f3009;
+  min-width: 0;
+}
+
+.account { margin-bottom: 1.5rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; overflow-wrap: anywhere; }
+.signin { display: flex; flex-wrap: wrap; align-items: end; gap: .8rem; width: 100%; }
+.signin label { flex: 1 1 14rem; }
+.workspace h2, .workspace h3 { font-weight: 500; margin: 0; line-height: 1.1; font-family: Georgia, serif; overflow-wrap: anywhere; }
+.workspace h2 { font-size: 2rem; }
+.workspace h3 { font-size: 1.65rem; }
+.workspace p { line-height: 1.6; }
+.groupHeading { display: flex; justify-content: space-between; gap: .6rem; flex-wrap: wrap; align-items: center; }
+.groupHeading span, .badge { font-size: .8rem; color: #345c47; background: #e8efe6; border-radius: 2rem; padding: .25rem .6rem; }
+
+.card form, .thread form { display: grid; gap: .85rem; margin-top: 1rem; justify-items: start; }
+.workspace label { display: grid; gap: .35rem; font-size: .9rem; font-weight: 750; width: 100%; }
+.workspace input, .workspace textarea {
+  width: 100%; min-width: 0; box-sizing: border-box; padding: .7rem .8rem; border: 1px solid #b7c6b9;
+  border-radius: .65rem; background: #fff; color: var(--ink); font: inherit; font-weight: 500;
+}
+.workspace textarea { resize: vertical; }
+.workspace button {
+  background: var(--green); border: 1px solid transparent; color: white; cursor: pointer; font: inherit; font-weight: 750;
+  font-size: .9rem; border-radius: .75rem; padding: .65rem .9rem;
+}
+.workspace button:disabled { opacity: .6; cursor: wait; }
+.workspace button:not(:disabled):hover { filter: brightness(1.14); }
+.workspace .secondary { background: #f3f5ee; color: #244a39; border-color: var(--line); }
+.workspace :is(input, textarea, button, summary):focus-visible { outline: 2px solid #865a13; outline-offset: 3px; }
+.actions { display: flex; gap: .5rem; flex-wrap: wrap; }
+.request, .reply { border-top: 1px solid var(--line); margin-top: .9rem; padding-top: .9rem; overflow-wrap: anywhere; }
+.request .actions { margin-top: .65rem; }
+.byline { display: flex; align-items: center; gap: .55rem; flex-wrap: wrap; margin-bottom: .75rem; overflow-wrap: anywhere; }
+.byline time { color: var(--muted); font-size: .8rem; }
+.avatar { display: grid; place-content: center; width: 2rem; height: 2rem; border-radius: 50%; color: #2d543f; background: #e4eee2; font-weight: 800; }
+.prose { white-space: pre-wrap; overflow-wrap: anywhere; }
+.workspace summary { cursor: pointer; font-weight: 750; color: #244a39; }
+.card > details { margin-top: 1rem; }
+.thread { margin-top: .8rem; }
+.notice, .alert { padding: .75rem 1rem; margin: .75rem 0; border-radius: .65rem; background: #e8efe6; }
+.alert { color: #743b26; background: #f9eee6; }
+
+@media (max-width: 730px) {
+  .layout { grid-template-columns: 1fr; }
+  .sidebar nav { display: flex; flex-wrap: wrap; }
+}

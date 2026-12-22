@@ -53,6 +53,17 @@ The browser sends first name, email, and temporary answer indexes to `POST /api/
 
 No answers or scores are persisted.
 
+## Community setup
+
+`/community` has a public directory and discussions restricted to approved members. Community owners review join requests and moderate discussions. Only accounts granted the site admin role can create communities.
+
+1. Apply the community migration in `supabase/migrations/` to the intended Supabase project.
+2. Set `NEXT_PUBLIC_COMMUNITY_SUPABASE_URL` and `NEXT_PUBLIC_COMMUNITY_SUPABASE_KEY` before building. Use the Supabase project URL and its publishable key (or legacy anonymous key). The community uses separate settings from the quiz.
+3. In Supabase Auth, enable email sign-in, configure a sender for public email delivery, and allow the exact deployed `/community` URL as a redirect. Use the default magic-link template with `{{ .ConfirmationURL }}`. Add the local development redirect separately if needed.
+4. After the first administrator signs in, copy their user ID from Supabase Auth. Insert that verified user ID into `public.community_admins (user_id)` using the Supabase SQL Editor. Reload the community page to see **Create a community**.
+
+To verify a deployment, sign in with a separate member account, request access, and verify that the feed is inaccessible until the owner approves the request. Then post and reply as the member and verify that removing access closes the feed again.
+
 ## Environment variables
 
 Server-only:

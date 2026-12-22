@@ -1,9 +1,13 @@
 export const siteNav = [
-  { href: "/", label: "Home" },
-  { href: "/sow-method", label: "Explore" },
-  { href: "/resources", label: "Resources" },
-  { href: "/about", label: "About" },
-  { href: "/licensed-services", label: "Services" },
+  { href: "/#bloom", label: "BLOOM" },
+  { href: "/#insights", label: "Insights" },
+  { href: "/#assessments", label: "Assessments" },
+  { href: "/#opportunities", label: "Opportunities" },
+  { href: "/#resources", label: "Tools & Resources" },
+  { href: "/#services", label: "Services" },
+  { href: "/#newsletter", label: "The Weekly Seed" },
+  { href: "/community", label: "Community" },
+  { href: "/#about", label: "About" },
 ];
 
 export const stages = [

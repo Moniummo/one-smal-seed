@@ -1,48 +1,87 @@
 "use client";
 
-import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { siteNav } from "../../content/site-content.js";
-import SiteLogo from "./SiteLogo.js";
-import styles from "./site.module.css";
+
+const sections = {
+  quiz: "assessments",
+  "financial-foundation": "assessments",
+  guide: "resources",
+  "financial-snapshot": "resources",
+  "legacy-snapshot": "resources",
+  "wealth-journey": "bloom",
+  experiences: "bloom",
+};
 
 export default function SiteHeader() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-  const menuButtonRef = useRef(null);
-
-  useEffect(() => setOpen(false), [pathname]);
+  const [section, setSection] = useState("");
+  const menuButton = useRef(null);
   useEffect(() => {
-    function closeOnEscape(event) {
-      if (event.key !== "Escape" || !open) return;
+    function updateSection() {
+      const key = location.hash.slice(1).split("/")[0];
+      setSection(sections[key] || key);
       setOpen(false);
-      menuButtonRef.current?.focus();
     }
-    window.addEventListener("keydown", closeOnEscape);
-    return () => window.removeEventListener("keydown", closeOnEscape);
-  }, [open]);
-  useEffect(() => {
-    function updateShadow() { setScrolled(window.scrollY > 18); }
-    updateShadow();
-    window.addEventListener("scroll", updateShadow, { passive: true });
-    return () => window.removeEventListener("scroll", updateShadow);
-  }, []);
+    updateSection();
+    window.addEventListener("hashchange", updateSection);
+    return () => window.removeEventListener("hashchange", updateSection);
+  }, [pathname]);
 
+  const active = pathname === "/" ? "/#" + section : pathname;
   return (
-    <header className={`${styles.header}${scrolled ? ` ${styles.headerScrolled}` : ""}`}>
-      <div className={styles.headerInner}>
-        <Link href="/" className={styles.logoLink} aria-label="One Small Seed home"><SiteLogo surface="dark" priority /></Link>
-        <button ref={menuButtonRef} type="button" className={styles.menuButton} aria-expanded={open} aria-controls="site-navigation" aria-label={open ? "Close navigation" : "Open navigation"} onClick={() => setOpen((value) => !value)}>
-          <span></span><span></span><span></span>
-        </button>
-        <nav id="site-navigation" className={`${styles.nav}${open ? ` ${styles.navOpen}` : ""}`} aria-label="Primary navigation">
-          {siteNav.map((item) => <Link key={item.href} href={item.href} className={`${styles.navLink}${pathname === item.href ? ` ${styles.navActive}` : ""}`} aria-current={pathname === item.href ? "page" : undefined}>{item.label}</Link>)}
-          <Link href="/contact" className={`${styles.quizButton} ${styles.mobileQuizButton}`} data-analytics-event="mobile_nav_start_conversation" data-analytics-page={pathname} data-analytics-destination="internal">Start a Conversation</Link>
-        </nav>
-        <Link href="/contact" className={`${styles.quizButton} ${styles.desktopQuizButton}`} data-analytics-event="navbar_start_conversation" data-analytics-page={pathname} data-analytics-destination="internal">Start a Conversation</Link>
+    <>
+      <div className="demo">
+        Educational reflections · BLOOM answers stay on your device
       </div>
-    </header>
+      <header
+        className="bloom-header"
+        onKeyDown={(event) => {
+          if (open && event.key === "Escape") {
+            setOpen(false);
+            menuButton.current.focus();
+          }
+        }}
+      >
+        <div className="header">
+          <a className="brand" href="/#home" onClick={() => setOpen(false)}>
+            <span className="seed" aria-hidden="true" />1 Small Seed
+          </a>
+          <button
+            className="menu-toggle"
+            ref={menuButton}
+            type="button"
+            aria-expanded={open}
+            aria-controls="site-navigation"
+            onClick={() => setOpen(!open)}
+          >
+            {open ? "Close" : "Menu"}
+          </button>
+          <nav
+            className="nav"
+            id="site-navigation"
+            aria-label="Main navigation"
+            data-open={open}
+          >
+            {siteNav.map(({ href, label }) => (
+              <a
+                key={href}
+                href={href}
+                className={active === href ? "active" : undefined}
+                aria-current={active === href ? "page" : undefined}
+                onClick={() => setOpen(false)}
+              >
+                {label}
+              </a>
+            ))}
+          </nav>
+          <a className="btn" href="/#assessments">
+            Find your starting point
+          </a>
+        </div>
+      </header>
+    </>
   );
 }
