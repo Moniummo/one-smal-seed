@@ -33,6 +33,7 @@ export default function Community() {
   const owner = Boolean(community && user?.id === community.owner_id);
   const status = membership.find((item) => item.community_id === selected)?.status;
   const member = owner || status === "approved";
+  const awaitingLaunch = !user && loadedFor === null && directory.length === 0;
 
   useEffect(() => {
     const supabase = getClient();
@@ -155,15 +156,24 @@ export default function Community() {
           {user ? <>
             <span>Signed in as <strong>{user.email}</strong></span>
             <button type="button" disabled={busy} onClick={() => run(() => db.auth.signOut(), "Signed out.")}>Sign out</button>
-          </> : <form className={styles.signin} onSubmit={(event) => submit(event, ({ email }) => db.auth.signInWithOtp({
-              email: email.trim(), options: { emailRedirectTo: window.location.origin + "/community" },
-            }), "Check your email for your sign-in link.")}>
-            <label>Email address<input name="email" type="email" autoComplete="email" required placeholder="you@example.com" /></label>
-            <button disabled={busy}>Send sign-in link</button>
-          </form>}
+          </> : loadedFor === null && <div>
+            {awaitingLaunch && <>
+              <h2>One Small Seed discussions</h2>
+              <p>Member sign-in is coming soon. Once the community opens, you can request access to join private discussions.</p>
+            </>}
+            <details open={!awaitingLaunch}>
+              <summary>{awaitingLaunch ? "Organizer sign-in" : "Sign in by email"}</summary>
+              <form className={styles.signin} onSubmit={(event) => submit(event, ({ email }) => db.auth.signInWithOtp({
+                email: email.trim(), options: { emailRedirectTo: window.location.origin + "/community" },
+              }), "Check your email for your sign-in link.")}>
+                <label>Email address<input name="email" type="email" autoComplete="email" required placeholder="you@example.com" /></label>
+                <button disabled={busy}>Send sign-in link</button>
+              </form>
+            </details>
+          </div>}
         </div>
         {loadedFor !== userId && !error && <p role="status">Loading communities…</p>}
-        {loadedFor === userId && <div className={styles.layout}>
+        {loadedFor === userId && !awaitingLaunch && <div className={styles.layout}>
           <aside className={styles.sidebar}>
             <h2>Communities</h2>
             {directory.length === 0 && <p>No communities have been created yet.</p>}
