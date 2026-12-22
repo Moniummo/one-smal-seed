@@ -1974,7 +1974,9 @@ const cards = (data) =>
         e(d.title) +
         "</h3><p>" +
         e(d.description) +
-        '</p><a class="link" href="' +
+        '</p><a class="link" aria-label="' +
+        e((d.cta || 'Explore assessment') + ' — ' + d.title) +
+        '" href="' +
         e(d.href || "#quiz/" + d.id) +
         '">' +
         e(d.cta || "Explore assessment · " + d.duration) +
@@ -2019,42 +2021,77 @@ function snapshotFeature() {
   );
 }
 function home() {
-  return (
-    '<section class="wrap hero"><div><h1>Understand how the world makes money.<br>Make better decisions with yours.</h1><p>Money, business, careers, markets and economic opportunity, explained through research and real-world stories.</p><div class="actions">' +
-    link("#financial-foundation", "Take My Free Assessment", "") +
-    link("#insights", "Explore our insights") +
-    '</div></div><aside class="hero-aside"><h2 style="font:500 30px Georgia;margin:0 0 15px">What are you working toward?</h2><a href="#quiz/income-resilience"><strong>Earn with greater resilience</strong><span>Understand income exposure and options.</span></a><a href="#opportunities"><strong>Build a new opportunity</strong><span>Explore ways to use your expertise.</span></a><a href="#quiz/retirement-readiness"><strong>Prepare for the life you want</strong><span>Explore retirement beyond the numbers.</span></a></aside></section>' +
-    bloomIntro() +
-    '<section class="section-white"><div class="wrap"><div class="section-heading"><div><h2 class="section-title">Understand the world around your money.</h2><p class="lead">Explore the people, businesses and economic forces shaping your choices.</p></div>' +
-    link("#insights", "View all insights") +
-    "</div>" +
-    cards(
-      [TOPICS[0], TOPICS[1], TOPICS[2], TOPICS[3], TOPICS[4], TOPICS[7]].map(
-        (t) => ({
-          tag: BLOOM_TOPICS[t.id],
-          title: t.title,
-          description: t.desc,
-          href: "#insights/" + t.id,
+  const goals = [
+    [
+      "shield",
+      "Protect my income",
+      "Prepare for a change in earnings.",
+      "#quiz/income-resilience",
+    ],
+    [
+      "seed",
+      "Grow my opportunities",
+      "Turn experience into new income.",
+      "#opportunities",
+    ],
+    [
+      "sun",
+      "Plan for retirement",
+      "Explore life beyond your paycheck.",
+      "#quiz/retirement-readiness",
+    ],
+  ];
+  const choices = goals
+    .map(
+      ([icon, title, description, href]) => `
+    <a class="goal" href="${href}">
+      <svg aria-hidden="true" viewBox="0 0 64 64"><use href="/site/premium-icons.svg#${icon}" /></svg>
+      <div><h3>${title}</h3><p>${description}</p></div>
+    </a>`,
+    )
+    .join("");
+  return `
+    <section class="wrap hero">
+      <div>
+        <h1>Understand how the world makes money. <em>Make better decisions with yours.</em></h1>
+        <p>Explore money, careers, and markets through real stories, free assessments, and practical tools.</p>
+        <div class="actions">
+          ${link("#financial-foundation", "Take the free assessment", "")}
+          ${link("#insights", "Explore insights")}
+        </div>
+      </div>
+      <img src="/site/seedling.webp" alt="" width="1254" height="1254" fetchpriority="high">
+    </section>
+    <section class="goals"><div class="wrap">
+      <h2 class="section-title">What are you working toward?</h2>
+      <div class="grid">${choices}</div>
+    </div></section>
+    ${bloomIntro()}
+    <section class="section-white"><div class="wrap">
+      <div class="section-heading"><h2 class="section-title">Free tools for your next step</h2>
+        ${link("#resources", "View all tools")}
+      </div>
+      ${snapshotFeature()}
+      ${guideCards([GUIDES[0], GUIDES[2], GUIDES[3]])}
+    </div></section>
+    <section class="wrap">
+      <div class="section-heading"><h2 class="section-title">Explore by topic</h2>
+        ${link("#insights", "All insights")}
+      </div>
+      ${cards(
+        TOPICS.slice(0, 3).map((topic) => ({
+          tag: BLOOM_TOPICS[topic.id],
+          title: topic.title,
+          description: topic.desc,
+          href: "#insights/" + topic.id,
           cta: "Explore topic",
-        }),
-      ),
-    ) +
-    '</div></section><section class="wrap"><div class="section-heading"><div><h2 class="section-title">Start with a question about your own life.</h2><p class="lead">Short educational reflections, without asking for account numbers or exact balances.</p></div>' +
-    link("#assessments", "View all six assessments") +
-    "</div>" +
-    cards([existing, A[0], A[1]]) +
-    '</section><section class="section-white"><div class="wrap"><div class="section-heading"><div><h2 class="section-title">Turn insight into action.</h2><p class="lead">Download practical worksheets to explore your questions privately, at your own pace.</p></div>' +
-    link("#resources", "View all free tools") +
-    "</div>" +
-    snapshotFeature() +
-    guideCards([GUIDES[0], GUIDES[2], GUIDES[3]]) +
-    '</div></section><section class="band"><div class="wrap"><div><h2 class="section-title">Your expertise may have value beyond your current role.</h2><p>Explore potential customer problems, practical constraints and ways to test demand before a major commitment.</p></div>' +
-    link("#opportunities", "Explore the Navigator", "") +
-    '</div></section><section class="wrap"><div class="editorial-panel"><h2>Explore BLOOM by 1 Small Seed.</h2><p>Explore Build, Live, Overcome, Opportunity and Make a Difference. All five pillars contribute to your legacy.</p><div class="actions">' +
-    link("#wealth-journey", "Explore the framework") +
-    link("#interest/updates", "Ask about future resources") +
-    "</div></div></section>"
-  );
+        })),
+      )}
+    </section>
+    <section class="band"><div class="wrap">
+      <h2 class="section-title">Looking for professional support?</h2>
+      ${link("#services", "Explore services", "")}
+    </div></section>`;
 }
 function assess() {
   return page(

@@ -11,6 +11,8 @@ export default function SiteFooter() {
           </p>
         </div>
         <div>
+          <a href="/#services">Services</a> ·{" "}
+          <a href="/#opportunities">Opportunities</a> ·{" "}
           <a href="/disclosures">Disclosures</a> ·{" "}
           <a href="/#newsletter">The Weekly Seed</a> ·{" "}
           <a href="/community">Community</a> · <a href="/contact">Contact</a>

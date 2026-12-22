@@ -2,10 +2,7 @@ export const siteNav = [
   { href: "/#bloom", label: "BLOOM" },
   { href: "/#insights", label: "Insights" },
   { href: "/#assessments", label: "Assessments" },
-  { href: "/#opportunities", label: "Opportunities" },
-  { href: "/#resources", label: "Tools & Resources" },
-  { href: "/#services", label: "Services" },
-  { href: "/#newsletter", label: "The Weekly Seed" },
+  { href: "/#resources", label: "Tools" },
   { href: "/community", label: "Community" },
   { href: "/#about", label: "About" },
 ];

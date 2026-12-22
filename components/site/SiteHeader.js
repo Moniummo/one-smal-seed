@@ -33,11 +33,11 @@ export default function SiteHeader() {
   const active = pathname === "/" ? "/#" + section : pathname;
   return (
     <>
-      <div className="demo">
-        Educational reflections · BLOOM answers stay on your device
-      </div>
       <header
         className="bloom-header"
+        onBlur={(event) => {
+          if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false);
+        }}
         onKeyDown={(event) => {
           if (open && event.key === "Escape") {
             setOpen(false);
@@ -76,9 +76,16 @@ export default function SiteHeader() {
                 {label}
               </a>
             ))}
+            <a
+              className="mobile-planner"
+              href="/#financial-snapshot"
+              onClick={() => setOpen(false)}
+            >
+              Open planner
+            </a>
           </nav>
-          <a className="btn" href="/#assessments">
-            Find your starting point
+          <a className="btn" href="/#financial-snapshot">
+            Open planner
           </a>
         </div>
       </header>
